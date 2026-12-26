@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>HI HomeLab - TikTok</title>
+<style>
+body {
+  background: #111;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 40px 20px;
+}
+main {
+  max-width: 600px;
+  margin: auto;
+}
+button {
+  padding: 12px 20px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>EL HOMBRE INCÓMODO</h1>
+<h2>HomeLab - TikTok</h2>
+<p id="status">Esperando autorización.</p>
+<button id="copy" hidden>Copiar respuesta OAuth</button>
+<p>Uso exclusivo del administrador autorizado.</p>
+</main>
+<script>
+const params = new URLSearchParams(location.search);
+const response = location.href;
+const status = document.getElementById("status");
+const button = document.getElementById("copy");
+
+history.replaceState(null, "", location.pathname);
+
+if (params.has("error")) {
+  status.textContent = "Autorización rechazada o cancelada.";
+} else if (params.has("code") && params.has("state")) {
+  status.textContent = "Respuesta recibida. Continúa en la terminal de HomeLab.";
+  button.hidden = false;
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(response);
+      status.textContent = "Respuesta copiada. Pégala únicamente en la terminal.";
+    } catch {
+      status.textContent = "No se pudo copiar la respuesta.";
+    }
+  };
+}
+</script>
+</body>
+</html>
